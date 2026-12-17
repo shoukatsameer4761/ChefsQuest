@@ -1,4 +1,4 @@
-package com.chefsquest
+package com.sameer447.misematch.kitchenquest
 
 import android.app.Application
 import com.facebook.react.PackageList

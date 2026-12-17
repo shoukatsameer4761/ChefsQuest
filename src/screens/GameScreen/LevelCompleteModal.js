@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { Modal, View, Text, StyleSheet, Animated, Dimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { triggerHaptic } from '../../utils/StorageService';
 import CustomButton from '../../components/CustomButton';
 import { theme } from '../../constants/theme';
 
@@ -17,7 +17,7 @@ const LevelCompleteModal = ({ visible, onPlayNext, onReplay, onBackToRecipes, st
 
   useEffect(() => {
     if (visible) {
-      ReactNativeHapticFeedback.trigger('notificationSuccess');
+      triggerHaptic('notificationSuccess');
       
       // Modal entrance
       Animated.spring(scaleAnim, {

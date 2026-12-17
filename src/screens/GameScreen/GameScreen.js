@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useContext, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, Alert, Animated, Dimensions, TouchableOpacity, StatusBar, Platform, Image } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Alert, Animated, Dimensions, TouchableOpacity, StatusBar, Platform } from 'react-native';
 import { useRoute, useNavigation } from '@react-navigation/native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { RECIPES, DISTRACTIONS, GameContext } from '../../data/recipes';
 import IngredientTile from '../../components/IngredientTile';
 import LevelCompleteModal from './LevelCompleteModal';
@@ -194,10 +195,7 @@ const GameScreen = () => {
           {/* Top Bar (Back Button and Title) */}
           <View style={styles.headerTopBar}>
               <TouchableOpacity onPress={() => navigation.goBack()} style={styles.backButton}>
-                  <Image
-                   source={require('../../assets/images/back-icon.png')}
-                   style={{ width: 24, height: 12 }}
-                 />
+                  <MaterialCommunityIcons name="arrow-left" size={24} color="#FFFFFF" />
               </TouchableOpacity>
               <Text style={styles.recipeTitle} numberOfLines={1}>
                   {recipe.name || 'Recipe'} Challenge

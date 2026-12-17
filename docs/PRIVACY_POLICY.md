@@ -1,10 +1,10 @@
-# Privacy Policy for Chef's Quest
+# Privacy Policy for Mise & Match: Kitchen Quest
 
 **Last Updated:** October 20, 2025
 
 ## Introduction
 
-Welcome to Chef's Quest ("we," "our," or "us"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application Chef's Quest (the "App"). Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.
+Welcome to Mise & Match: Kitchen Quest ("we," "our," or "us"). This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application Mise & Match: Kitchen Quest (the "App"). Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.
 
 ## Information We Collect
 
@@ -67,7 +67,7 @@ All data is stored on your device using:
 
 ## Children's Privacy
 
-Chef's Quest is a **family-friendly educational game** suitable for all ages, including children under 13.
+Mise & Match: Kitchen Quest is a **family-friendly educational game** suitable for all ages, including children under 13.
 
 We are committed to protecting children's privacy:
 
@@ -77,7 +77,7 @@ We are committed to protecting children's privacy:
 - No data is transmitted outside the device
 - Parents/guardians can delete all data at any time through:
   - The in-app "Reset Progress" button in Settings
-  - Device settings → Apps → Chef's Quest → Clear Data
+  - Device settings → Apps → Mise & Match: Kitchen Quest → Clear Data
   - Uninstalling the app
 
 The app complies with:
@@ -87,7 +87,7 @@ The app complies with:
 
 ## Third-Party Services
 
-Chef's Quest does **NOT** use any third-party services, including:
+Mise & Match: Kitchen Quest does **NOT** use any third-party services, including:
 
 - ❌ Analytics services (Google Analytics, Firebase Analytics, etc.)
 - ❌ Advertising networks (AdMob, Facebook Ads, etc.)
@@ -159,7 +159,7 @@ In the unlikely event of a security vulnerability in the app itself, we will:
 
 ## Permissions
 
-Chef's Quest requests the following device permissions:
+Mise & Match: Kitchen Quest requests the following device permissions:
 
 ### Android Permissions
 
@@ -193,7 +193,7 @@ If you have any questions or concerns about this Privacy Policy, please contact 
 
 **Developer:** Sameer447
 
-**App Name:** Chef's Quest
+**App Name:** Mise & Match: Kitchen Quest
 
 **Response Time:** We aim to respond within 48 hours
 
@@ -230,7 +230,7 @@ CCPA's main provisions do not apply to our app. Your data stays on your device.
 
 ## Cookie Policy
 
-Chef's Quest does **NOT** use cookies, web beacons, or any tracking technologies.
+Mise & Match: Kitchen Quest does **NOT** use cookies, web beacons, or any tracking technologies.
 
 ## Summary
 
@@ -252,4 +252,4 @@ Chef's Quest does **NOT** use cookies, web beacons, or any tracking technologies
 
 ---
 
-© 2025 Chef's Quest. All rights reserved.
+© 2025 Mise & Match: Kitchen Quest. All rights reserved.

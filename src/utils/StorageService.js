@@ -1,4 +1,15 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+
+let hapticsEnabled = true;
+
+export const triggerHaptic = (type) => {
+  if (hapticsEnabled) ReactNativeHapticFeedback.trigger(type);
+};
+
+export const setHapticsEnabled = (enabled) => {
+  hapticsEnabled = Boolean(enabled);
+};
 
 // Storage Keys
 const KEYS = {
@@ -303,6 +314,9 @@ export const saveUserSettings = async (settings) => {
   try {
     const jsonValue = JSON.stringify(settings);
     await AsyncStorage.setItem(KEYS.USER_SETTINGS, jsonValue);
+    if (typeof settings.hapticEnabled === 'boolean') {
+      setHapticsEnabled(settings.hapticEnabled);
+    }
     console.log('[Storage] Settings saved successfully');
     return true;
   } catch (error) {
@@ -315,12 +329,18 @@ export const getUserSettings = async () => {
   try {
     const jsonValue = await AsyncStorage.getItem(KEYS.USER_SETTINGS);
     if (jsonValue !== null) {
-      return JSON.parse(jsonValue);
+      const settings = { ...getDefaultSettings(), ...JSON.parse(jsonValue) };
+      setHapticsEnabled(settings.hapticEnabled);
+      return settings;
     }
-    return getDefaultSettings();
+    const settings = getDefaultSettings();
+    setHapticsEnabled(settings.hapticEnabled);
+    return settings;
   } catch (error) {
     console.error('[Storage] Error loading settings:', error);
-    return getDefaultSettings();
+    const settings = getDefaultSettings();
+    setHapticsEnabled(settings.hapticEnabled);
+    return settings;
   }
 };
 
@@ -348,6 +368,7 @@ export const clearAllData = async () => {
       KEYS.USER_SESSION,
       KEYS.USER_SETTINGS,
     ]);
+    setHapticsEnabled(true);
     console.log('[Storage] All data cleared successfully');
     return true;
   } catch (error) {

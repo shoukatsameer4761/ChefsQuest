@@ -15,7 +15,7 @@ const SplashScreen = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.logo}>Chef's Quest</Text>
+      <Text style={styles.logo}>Mise & Match</Text>
       <ActivityIndicator size="large" color={COLORS.primary} />
     </View>
   );
@@ -29,10 +29,11 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.white,
   },
   logo: {
-    fontSize: 48,
+    fontSize: 40,
     fontFamily: 'BalsamiqSans-Bold',
     color: COLORS.primary,
     marginBottom: 20,
+    textAlign: 'center',
   },
 });
 

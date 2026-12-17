@@ -1,7 +1,8 @@
 import React, { useContext, useEffect, useRef } from 'react';
-import { View, Text, FlatList, StyleSheet, Animated, TouchableOpacity, Image } from 'react-native';
+import { View, Text, FlatList, StyleSheet, Animated, TouchableOpacity } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import LinearGradient from 'react-native-linear-gradient';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { RECIPES, GameContext } from '../../data/recipes';
 import RecipeCard from '../../components/RecipeCard';
 import { theme } from '../../constants/theme';
@@ -80,10 +81,7 @@ const LevelSelectScreen = () => {
           style={styles.backButton}
           onPress={() => navigation.goBack()}
         >
-          <Image
-            source={require('../../assets/images/back-icon.png')}
-            style={{ width: 24, height: 12 }}
-          />
+          <MaterialCommunityIcons name="arrow-left" size={24} color="#FFFFFF" />
         </TouchableOpacity>
 
         <Animated.View

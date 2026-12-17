@@ -1,7 +1,8 @@
 import React, { useContext, useState, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Animated, Dimensions, Image } from 'react-native';
+import { View, Text, StyleSheet, FlatList, TouchableOpacity, Animated, Dimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { triggerHaptic } from '../../utils/StorageService';
 import { RECIPES, GameContext } from '../../data/recipes';
 import { theme } from '../../constants/theme';
 
@@ -42,7 +43,7 @@ const RecipeCard = ({ item, index }) => {
   }, []);
 
   const handleFlip = () => {
-    ReactNativeHapticFeedback.trigger('impactMedium');
+    triggerHaptic('impactMedium');
     
     Animated.timing(flipAnim, {
       toValue: isFlipped ? 0 : 180,
@@ -251,11 +252,11 @@ const RecipeBookScreen = ({ navigation }) => {
             <TouchableOpacity
               style={styles.backButton}
               onPress={() => {
-                ReactNativeHapticFeedback.trigger('impactLight');
+                triggerHaptic('impactLight');
                 navigation.goBack();
               }}
             >
-             <Image source={require('../../assets/images/back-icon.png')} style={{ width: 24, height: 12 }} />
+             <MaterialCommunityIcons name="arrow-left" size={24} color="#FFFFFF" />
             </TouchableOpacity>
             <Text style={styles.title}>📖 My Recipe Book</Text>
             <Text style={styles.subtitle}>

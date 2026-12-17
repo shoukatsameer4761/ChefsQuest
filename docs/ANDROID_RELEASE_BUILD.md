@@ -1,279 +1,120 @@
-# Android Release Build Guide
+# Android release signing and Play Store build
 
-## Overview
-This guide explains how to build and publish release versions of ChefsQuest for Android.
+The React Native display name is **Mise & Match**. The Android application ID is
+`com.sameer447.misematch.kitchenquest`; verify that it is available in Play
+Console before creating the listing. Once the app exists in Play Console, keep
+this ID unchanged for all updates.
 
-## Prerequisites
-- Node.js and npm installed
-- Android Studio with SDK installed
-- Java JDK 11 or higher
+For the complete Play listing, policy, testing, and submission checklist, see
+[PLAY_STORE_RELEASE_GUIDE.md](PLAY_STORE_RELEASE_GUIDE.md).
 
-## Release Keystore Configuration
+## 1. Create a private upload keystore
 
-### Current Configuration
-The release keystore has been generated and configured:
+Use a current JDK with `keytool`. Run this from the repository root. The
+command prompts for passwords and certificate details, so passwords are not
+saved in shell history:
 
-- **Keystore File**: `android/app/chefsquest-release-key.keystore`
-- **Alias**: `chefsquest-key-alias`
-- **Store Password**: `chefsquest123`
-- **Key Password**: `chefsquest123`
-
-⚠️ **SECURITY WARNING**: The current passwords are placeholder values. For production use, you should:
-1. Generate a new keystore with strong passwords
-2. Store passwords securely (never commit to version control)
-3. Use environment variables or a secure secrets management system
-
-### Keystore Details
-- **Key Type**: RSA 2048-bit
-- **Validity**: 10,000 days (~27 years)
-- **Algorithm**: SHA256withRSA
-
-## Building Release APK
-
-### 1. Clean Previous Builds
 ```bash
-cd android
-./gradlew clean
-cd ..
+keytool -genkeypair -v \
+  -keystore android/app/mise-match-upload-key.keystore \
+  -storetype JKS \
+  -alias mise-match-upload \
+  -keyalg RSA -keysize 2048 -validity 10000
 ```
 
-### 2. Build Release APK
+Choose strong, unique passwords and keep them in a password manager. Make a
+secure offline backup of the `.jks` file. Never upload it to GitHub or share it
+in a chat. Check the generated key with:
+
 ```bash
-cd android
-./gradlew assembleRelease
+keytool -list -v -keystore android/app/mise-match-upload-key.keystore -alias mise-match-upload
 ```
 
-The APK will be generated at:
-```
-android/app/build/outputs/apk/release/app-release.apk
-```
+The repository ignores `*.keystore`. Check before committing:
 
-### 3. Install Release APK on Device
 ```bash
-adb install android/app/build/outputs/apk/release/app-release.apk
+git check-ignore android/app/mise-match-upload-key.keystore
+git status --short
 ```
 
-## Building Release AAB (Android App Bundle)
+## 2. Configure Gradle signing locally
 
-For Google Play Store distribution, use AAB format:
+Open the user-level Gradle properties file (it is outside the repository):
+
+```bash
+mkdir -p ~/.gradle
+nano ~/.gradle/gradle.properties
+```
+
+Add these properties, replacing the placeholders with the values you chose.
+Do not add them to the repository's `android/gradle.properties`:
+
+```properties
+MYAPP_UPLOAD_STORE_FILE=mise-match-upload-key.keystore
+MYAPP_UPLOAD_KEY_ALIAS=mise-match-upload
+MYAPP_UPLOAD_STORE_PASSWORD=replace-with-your-store-password
+MYAPP_UPLOAD_KEY_PASSWORD=replace-with-your-key-password
+```
+
+Save and exit (`Ctrl+O`, Enter, `Ctrl+X` in nano). If Gradle cannot find the
+keystore using the relative path, set `MYAPP_UPLOAD_STORE_FILE` to its absolute
+path, such as `/Users/your-name/.../android/app/mise-match-upload-key.keystore`.
+
+The Android release signing block reads these properties. Keep the upload key
+and passwords backed up. For a new Play app, opt into Play App Signing; Google
+protects the app-signing key and you retain this upload key to authenticate
+uploads. If this app already exists in Play Console, do not replace its upload
+key without following Google's upload-key reset process.
+
+An earlier tracked Android Gradle configuration contained signing credentials.
+Do not reuse its keystore or passwords. If Play App Signing is already enabled
+for this app, request an upload-key reset before changing keys.
+
+## 3. Build and inspect the release bundle
+
+Increment `versionCode` in `android/app/build.gradle` for each upload. From the
+repository root:
 
 ```bash
 cd android
 ./gradlew bundleRelease
 ```
 
-The AAB will be generated at:
-```
+Upload this Android App Bundle to Play Console:
+
+```text
 android/app/build/outputs/bundle/release/app-release.aab
 ```
 
-## NPM Scripts
+The Play upload should be the signed AAB. Play Console will validate its
+signature when you upload it.
 
-You can add these to your `package.json` for convenience:
+## 4. Create the Play Console app and release
 
-```json
-{
-  "scripts": {
-    "android:clean": "cd android && ./gradlew clean",
-    "android:release": "cd android && ./gradlew assembleRelease",
-    "android:bundle": "cd android && ./gradlew bundleRelease",
-    "android:install-release": "cd android && ./gradlew installRelease"
-  }
-}
-```
+1. Sign in at [Google Play Console](https://play.google.com/console/) and finish
+   developer account verification.
+2. Select **Create app**. Enter `Mise & Match: Kitchen Quest`, choose **Game**,
+   the default language and pricing, and enter a support email.
+3. Enter application ID `com.sameer447.misematch.kitchenquest`. Play Console
+   will check availability. If it is taken, choose another ID before creating
+   the app and update `namespace` and `applicationId` in
+   `android/app/build.gradle` plus the Kotlin package declarations and paths.
+4. Enroll in Play App Signing and create an **Internal testing** release using
+   the `.aab`. Add tester emails, save, publish the test, and install using the
+   tester opt-in link.
+5. Complete the store listing with real gameplay screenshots, the 512 × 512
+   icon, 1024 × 500 feature graphic, support contact, and hosted privacy policy.
+6. Complete the **App content** declarations (including Data safety, ads,
+   target audience, and content rating) based on the app and its SDKs.
+7. Fix any Play Console checks, then start the appropriate closed or production
+   release. Some personal developer accounts must complete a qualifying closed
+   test before production access; follow the requirement shown in the console.
 
-## Version Management
+See [PLAY_STORE_RELEASE_GUIDE.md](PLAY_STORE_RELEASE_GUIDE.md) for asset paths
+and the remaining listing checklist.
 
-Update version in `android/app/build.gradle`:
+## Release key recovery
 
-```gradle
-defaultConfig {
-    applicationId "com.chefsquest"
-    versionCode 1        // Increment for each release
-    versionName "1.0.0"  // Update semantic version
-}
-```
-
-### Version Code Strategy
-- Increment `versionCode` by 1 for each release to Play Store
-- Update `versionName` following semantic versioning (MAJOR.MINOR.PATCH)
-
-## Build Variants
-
-### Debug Build
-```bash
-./gradlew assembleDebug
-```
-
-### Release Build (Signed)
-```bash
-./gradlew assembleRelease
-```
-
-### Check Build Type
-The release build will:
-- Enable ProGuard (if configured)
-- Shrink resources
-- Optimize code
-- Sign with release keystore
-
-## Testing Release Build
-
-Before publishing, thoroughly test the release build:
-
-1. **Install on physical device**:
-   ```bash
-   adb install android/app/build/outputs/apk/release/app-release.apk
-   ```
-
-2. **Test all features**:
-   - Game mechanics (ingredient selection, progress tracking)
-   - Level progression (all 100 levels)
-   - Sound effects and haptics
-   - Settings persistence
-   - Android system bar behavior
-   - Navigation flow
-
-3. **Performance testing**:
-   - Check app size
-   - Monitor memory usage
-   - Test on different Android versions
-   - Test on various screen sizes
-
-## Troubleshooting
-
-### Build Fails with Keystore Error
-```
-Execution failed for task ':app:packageRelease'.
-> A failure occurred while executing com.android.build.gradle.internal.tasks.Workers$ActionFacade
-  > Keystore file not found
-```
-
-**Solution**: Ensure `chefsquest-release-key.keystore` exists in `android/app/` directory.
-
-### Gradle Build Error
-```bash
-cd android
-./gradlew clean
-./gradlew assembleRelease --stacktrace
-```
-
-### ProGuard Issues
-If you encounter ProGuard errors, add keep rules to `android/app/proguard-rules.pro`:
-
-```proguard
-# Keep React Native classes
--keep class com.facebook.react.** { *; }
--keep class com.facebook.hermes.** { *; }
-
-# Keep your app's classes
--keep class com.chefsquest.** { *; }
-```
-
-## Google Play Store Preparation
-
-### 1. App Signing by Google Play
-When uploading to Play Store for the first time:
-- Google will manage your app signing key
-- Use the generated AAB (not APK)
-- Keep your upload key secure
-
-### 2. Required Assets
-- **App Icon**: 512x512 PNG
-- **Feature Graphic**: 1024x500 PNG
-- **Screenshots**: At least 2 (phone and/or tablet)
-- **Privacy Policy**: URL to privacy policy
-
-### 3. Store Listing
-Prepare:
-- App title: "Chef's Quest"
-- Short description (80 chars)
-- Full description (4000 chars)
-- Category: Games > Puzzle
-- Content rating questionnaire
-
-### 4. Release Track
-Start with:
-- **Internal Testing**: For team testing
-- **Closed Testing**: For beta testers
-- **Open Testing**: For public beta
-- **Production**: For all users
-
-## Security Best Practices
-
-### For Production Release:
-
-1. **Generate New Keystore**:
-   ```bash
-   keytool -genkeypair -v -storetype PKCS12 \
-     -keystore chefsquest-production.keystore \
-     -alias chefsquest-prod-key \
-     -keyalg RSA -keysize 2048 -validity 10000
-   ```
-
-2. **Secure Password Storage**:
-   - Use environment variables
-   - Never commit keystore or passwords to git
-   - Store backup keystore securely
-
-3. **Update gradle.properties**:
-   ```properties
-   MYAPP_UPLOAD_STORE_FILE=chefsquest-production.keystore
-   MYAPP_UPLOAD_KEY_ALIAS=chefsquest-prod-key
-   MYAPP_UPLOAD_STORE_PASSWORD=<your-secure-password>
-   MYAPP_UPLOAD_KEY_PASSWORD=<your-secure-password>
-   ```
-
-4. **Add to .gitignore**:
-   ```
-   # Keystores
-   *.keystore
-   *.jks
-   
-   # Sensitive properties
-   keystore.properties
-   ```
-
-## Build Optimization
-
-### Enable ProGuard
-In `android/app/build.gradle`:
-```gradle
-def enableProguardInReleaseBuilds = true
-```
-
-### Reduce APK Size
-- Enable ProGuard/R8
-- Use AAB format (Google Play)
-- Enable resource shrinking
-- Use WebP images instead of PNG
-- Remove unused resources
-
-### Multi-APK Support
-For different architectures:
-```gradle
-android {
-    splits {
-        abi {
-            enable true
-            reset()
-            include "armeabi-v7a", "arm64-v8a", "x86", "x86_64"
-            universalApk true
-        }
-    }
-}
-```
-
-## Next Steps
-
-1. **Test release build thoroughly**
-2. **Update version numbers** before each release
-3. **Create release notes** documenting changes
-4. **Upload to Google Play Console**
-5. **Submit for review**
-
-## Support
-
-For issues or questions:
-- Check React Native documentation: https://reactnative.dev/docs/signed-apk-android
-- Review Android publishing guide: https://developer.android.com/studio/publish
+Losing the upload key prevents authenticated updates until you complete the
+upload-key reset process in Play Console. Store a secure backup. Never commit
+the key, passwords, or the contents of `~/.gradle/gradle.properties`.

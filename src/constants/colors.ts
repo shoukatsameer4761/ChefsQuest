@@ -1,12 +1,12 @@
 export const COLORS = {
-  primary: '#FF6347', // Cheerful Orange
-  secondary: '#FFD700', // Sunny Yellow
-  tertiary: '#87CEEB', // Sky Blue
-  quaternary: '#90EE90', // Leafy Green
-  accent: '#FF69B4', // Bright Pink
-  brown: '#A0522D', // Warm Brown
-  white: '#F5F5F5', // Soft Off-White
-  lightGrey: '#D3D3D3', // Light Grey
-  darkGrey: '#A9A9A9',
-  black: '#000000',
+  primary: '#C94F36',
+  secondary: '#E9B44C',
+  tertiary: '#78927A',
+  quaternary: '#A8BD91',
+  accent: '#E9B44C',
+  brown: '#78513C',
+  white: '#FFF9F0',
+  lightGrey: '#E9DFD1',
+  darkGrey: '#918779',
+  black: '#302B26',
 };
