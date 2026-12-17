@@ -20,7 +20,7 @@
 - **Certificate SHA256**: `79:B0:2D:A4:46:39:5D:2E:DD:E3:2C:B7:C8:8B:B9:A4:C8:B1:87:F0:00:07:59:AB:5C:01:03:1B:8C:0E:9B:E3`
 
 ### App Configuration
-- **Application ID**: `com.chefsquest`
+- **Application ID**: `com.sameer447.misematch.kitchenquest`
 - **Version Code**: 1
 - **Version Name**: 1.0
 - **Target SDK**: Latest (configured in build.gradle)
@@ -73,7 +73,7 @@ adb install android/app/build/outputs/apk/release/app-release.apk
 adb shell pm list packages | grep chefsquest
 
 # Launch app
-adb shell am start -n com.chefsquest/.MainActivity
+adb shell am start -n com.sameer447.misematch.kitchenquest/.MainActivity
 ```
 
 ## APK Distribution
@@ -188,7 +188,7 @@ npm start -- --reset-cache
 ### If APK won't install:
 ```bash
 # Uninstall old version first
-adb uninstall com.chefsquest
+adb uninstall com.sameer447.misematch.kitchenquest
 
 # Then install release
 adb install android/app/build/outputs/apk/release/app-release.apk

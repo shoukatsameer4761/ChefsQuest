@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { TouchableOpacity, Text, StyleSheet, View, Animated, Dimensions } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { triggerHaptic } from '../utils/StorageService';
 import { theme } from '../constants/theme';
 
 const { width } = Dimensions.get('window');
@@ -65,7 +65,7 @@ const RecipeCard = ({ recipe, onPress, isLocked, starsEarned }) => {
 
   const handlePressIn = () => {
     if (!isLocked) {
-      ReactNativeHapticFeedback.trigger('impactLight');
+      triggerHaptic('impactLight');
       Animated.spring(scaleAnim, {
         toValue: 0.92,
         tension: 100,
@@ -73,7 +73,7 @@ const RecipeCard = ({ recipe, onPress, isLocked, starsEarned }) => {
         useNativeDriver: true,
       }).start();
     } else {
-      ReactNativeHapticFeedback.trigger('notificationWarning');
+      triggerHaptic('notificationWarning');
       Animated.sequence([
         Animated.timing(lockShake, { toValue: 10, duration: 50, useNativeDriver: true }),
         Animated.timing(lockShake, { toValue: -10, duration: 50, useNativeDriver: true }),
@@ -96,7 +96,7 @@ const RecipeCard = ({ recipe, onPress, isLocked, starsEarned }) => {
 
   const handlePress = () => {
     if (!isLocked) {
-      ReactNativeHapticFeedback.trigger('impactMedium');
+      triggerHaptic('impactMedium');
       onPress();
     }
   };
@@ -118,24 +118,24 @@ const RecipeCard = ({ recipe, onPress, isLocked, starsEarned }) => {
 
   // Enhanced gradient colors based on tier and completion
   const getGradientColors = () => {
-    if (isLocked) return ['#4A5568', '#2D3748'];
+    if (isLocked) return ['#8D887F', '#625E57'];
     
     const tier = recipe.tier || 1;
     
     if (starsEarned === 3) {
       // Perfect - Gold gradient
-      return ['#FFD700', '#FFA500', '#FF8C00'];
+      return ['#E9B44C', '#F4D48A', '#D9933B'];
     } else if (starsEarned > 0) {
       // In progress - Silver gradient
-      return ['#E8E8E8', '#C0C0C0', '#A8A8A8'];
+      return ['#E8DFD2', '#D4C8B8', '#BCAF9F'];
     } else {
       // Not started - Tier-based colors
       switch (tier) {
-        case 1: return ['#10B981', '#059669', '#047857']; // Easy - Green
-        case 2: return ['#3B82F6', '#2563EB', '#1D4ED8']; // Basic - Blue
-        case 3: return ['#8B5CF6', '#7C3AED', '#6D28D9']; // Standard - Purple
-        case 4: return ['#EF4444', '#DC2626', '#B91C1C']; // Advanced - Red
-        case 5: return ['#1F2937', '#111827', '#000000']; // Hard - Dark
+        case 1: return ['#78927A', '#91AA7E', '#5D765F'];
+        case 2: return ['#D9933B', '#E9B44C', '#C58D2C'];
+        case 3: return ['#B17B55', '#D08B5C', '#78513C'];
+        case 4: return ['#C94F36', '#E47B5F', '#A83E2D'];
+        case 5: return ['#625E57', '#46433E', '#302B26'];
         default: return theme.gradients.primary;
       }
     }

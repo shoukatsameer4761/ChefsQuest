@@ -1,4 +1,4 @@
-# Privacy Policy Hosting Guide for Chef's Quest
+# Privacy Policy Hosting Guide for Mise & Match: Kitchen Quest
 
 This guide explains how to host your privacy policy and get a URL for Google Play Store submission.
 
@@ -44,7 +44,7 @@ Create `docs/privacy-policy.html`:
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Chef's Quest</title>
+    <title>Privacy Policy - Mise & Match: Kitchen Quest</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;

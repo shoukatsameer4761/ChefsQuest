@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Switch, ScrollView, Alert, TouchableOpacity, Animated, Image } from 'react-native';
+import { View, Text, StyleSheet, Switch, ScrollView, Alert, TouchableOpacity, Animated, Share } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import LinearGradient from 'react-native-linear-gradient';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Slider from '@react-native-community/slider';
 import { 
   getUserSettings, 
@@ -51,8 +52,8 @@ const SettingsScreen = ({ navigation }) => {
       // Apply sound settings
       setSoundEnabled(savedSettings.soundEnabled);
       setMusicEnabled(savedSettings.musicEnabled);
-      setMusicVolume(savedSettings.musicVolume || 0.5);
-      setSfxVolume(savedSettings.sfxVolume || 1.0);
+      setMusicVolume(savedSettings.musicVolume ?? 0.5);
+      setSfxVolume(savedSettings.sfxVolume ?? 1.0);
       
       setIsLoading(false);
     } catch (error) {
@@ -133,18 +134,12 @@ const SettingsScreen = ({ navigation }) => {
   const handleExportData = async () => {
     try {
       const data = await exportUserData();
+      if (!data) throw new Error('No export data was returned.');
       const dataString = JSON.stringify(data, null, 2);
-      
-      Alert.alert(
-        '📊 Export Data',
-        `Your game data has been prepared for export.\n\nData size: ${(dataString.length / 1024).toFixed(2)} KB\n\nYou can share this data to backup your progress.`,
-        [
-          {
-            text: 'OK',
-            onPress: () => playTapSound(),
-          },
-        ]
-      );
+      await Share.share({
+        title: 'Mise & Match progress backup',
+        message: dataString,
+      });
     } catch (error) {
       Alert.alert('Error', 'Failed to export data. Please try again.');
     }
@@ -184,7 +179,7 @@ const SettingsScreen = ({ navigation }) => {
                 navigation.goBack();
               }}
             >
-             <Image source={require('../../assets/images/back-icon.png')} style={{ width: 24, height: 12 }} />
+             <MaterialCommunityIcons name="arrow-left" size={24} color={theme.colors.primary} />
             </TouchableOpacity>
             <Text style={styles.title}>⚙️ Settings</Text>
           </View>
@@ -367,8 +362,8 @@ const SettingsScreen = ({ navigation }) => {
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>ℹ️ About</Text>
             <View style={styles.aboutContainer}>
-              <Text style={styles.aboutText}>Chef's Quest</Text>
-              <Text style={styles.versionText}>Version 1.0.0</Text>
+              <Text style={styles.aboutText}>Mise & Match</Text>
+              <Text style={styles.versionText}>Version 1.1.0</Text>
               <Text style={styles.creditsText}>
                 A fun and educational cooking game{'\n'}
                 Test your ingredient knowledge!

@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from 'react';
 import { TouchableOpacity, Text, StyleSheet, Animated } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import { triggerHaptic } from '../utils/StorageService';
 import { ICON_MAP } from '../data/recipes';
 import { theme } from '../constants/theme';
 
@@ -70,7 +70,7 @@ const IngredientTile = ({ ingredientName, onPress, isCollected }) => {
   }, [isCollected]);
 
   const handlePressIn = () => {
-    ReactNativeHapticFeedback.trigger('impactLight');
+    triggerHaptic('impactLight');
     Animated.spring(scaleAnim, {
       toValue: 0.9,
       useNativeDriver: true,
@@ -87,7 +87,7 @@ const IngredientTile = ({ ingredientName, onPress, isCollected }) => {
   };
 
   const handlePress = () => {
-    ReactNativeHapticFeedback.trigger('impactMedium');
+    triggerHaptic('impactMedium');
     onPress();
   };
 

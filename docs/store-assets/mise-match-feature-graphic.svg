@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 0 1024 500">
+  <rect width="1024" height="500" fill="#F5EDE1"/>
+  <circle cx="244" cy="254" r="196" fill="#78927A"/>
+  <circle cx="244" cy="254" r="165" fill="#FFF9F0"/>
+  <path d="M151 261c-23-11-32-33-25-55 8-25 34-38 60-27 5-31 31-54 63-54 34 0 61 26 63 59 28-16 62 0 66 31 4 24-12 44-36 53v32H151z" fill="#C94F36"/>
+  <path d="M170 264c-18-9-24-25-18-41 6-18 26-27 44-20 4-24 25-42 50-42 27 0 47 20 48 45 21-12 47 0 50 24 3 18-9 32-27 39v21H170z" fill="#FFF9F0"/>
+  <path d="M157 289h161v43c0 12-9 21-21 21h-119c-12 0-21-9-21-21z" fill="#C94F36"/>
+  <path d="M180 300h115v15H180z" fill="#E9B44C"/>
+  <path d="M247 368c-25-2-45-16-54-38 28-2 48 7 61 25 9-25 31-38 64-38-12 32-37 51-69 54z" fill="#78927A"/>
+  <path d="M506 126h420v15H506z" fill="#E9B44C"/>
+  <text x="500" y="225" fill="#302B26" font-family="Arial, sans-serif" font-size="68" font-weight="700" letter-spacing="1">MISE &amp; MATCH</text>
+  <text x="506" y="290" fill="#C94F36" font-family="Arial, sans-serif" font-size="38" font-weight="700" letter-spacing="3">KITCHEN QUEST</text>
+  <text x="506" y="356" fill="#766F65" font-family="Arial, sans-serif" font-size="26">Find ingredients. Match recipes.</text>
+  <circle cx="914" cy="402" r="18" fill="#E9B44C"/>
+  <circle cx="862" cy="402" r="8" fill="#C94F36"/>
+</svg>

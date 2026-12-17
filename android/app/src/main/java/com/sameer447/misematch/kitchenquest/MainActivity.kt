@@ -1,4 +1,4 @@
-package com.chefsquest
+package com.sameer447.misematch.kitchenquest
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

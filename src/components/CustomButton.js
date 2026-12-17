@@ -2,14 +2,15 @@ import React, { useRef } from 'react'
 import { COLORS } from '../constants/colors';
 import { TouchableOpacity, Text, StyleSheet, Animated } from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import ReactNativeHapticFeedback from 'react-native-haptic-feedback';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { triggerHaptic } from '../utils/StorageService';
 import { theme } from '../constants/theme';
 
-const CustomButton = ({ title, onPress, style, textStyle, gradient = theme.gradients.primary }) => {
+const CustomButton = ({ title, onPress, style, textStyle, iconName, gradient = theme.gradients.primary }) => {
   const scaleAnim = useRef(new Animated.Value(1)).current;
 
   const handlePressIn = () => {
-    ReactNativeHapticFeedback.trigger('impactLight');
+    triggerHaptic('impactLight');
     Animated.spring(scaleAnim, {
       toValue: 0.95,
       useNativeDriver: true,
@@ -26,7 +27,7 @@ const CustomButton = ({ title, onPress, style, textStyle, gradient = theme.gradi
   };
 
   const handlePress = () => {
-    ReactNativeHapticFeedback.trigger('impactMedium');
+    triggerHaptic('impactMedium');
     onPress();
   };
 
@@ -45,6 +46,14 @@ const CustomButton = ({ title, onPress, style, textStyle, gradient = theme.gradi
           end={{ x: 1, y: 1 }}
           style={[styles.button, style]}
         >
+          {iconName ? (
+            <MaterialCommunityIcons
+              name={iconName}
+              size={22}
+              color="#FFFFFF"
+              style={styles.icon}
+            />
+          ) : null}
           <Text style={[styles.text, textStyle]}>{title}</Text>
         </LinearGradient>
       </TouchableOpacity>
@@ -67,7 +76,11 @@ const styles = StyleSheet.create({
     borderRadius: theme.borderRadius.full,
     alignItems: 'center',
     justifyContent: 'center',
+    flexDirection: 'row',
     minWidth: 200,
+  },
+  icon: {
+    marginRight: theme.spacing.sm,
   },
   text: {
     color: '#FFFFFF',

@@ -7,61 +7,61 @@ export const theme = {
   colors: {
     // Primary palette with depth
     primary: COLORS.primary,
-    primaryDark: '#D64933',
-    primaryLight: '#FF7961',
+    primaryDark: '#A83E2D',
+    primaryLight: '#E47B5F',
     
     // Accent colors
     accent: COLORS.accent,
-    accentDark: '#E6A800',
-    accentLight: '#FFD966',
+    accentDark: '#C58D2C',
+    accentLight: '#F4D48A',
     
     // Secondary palette
-    secondary: '#4ECDC4',
-    secondaryDark: '#45B8B0',
-    secondaryLight: '#7FE5DE',
+    secondary: '#78927A',
+    secondaryDark: '#5D765F',
+    secondaryLight: '#A8BD91',
     
     // Success, warning, error
-    success: '#4CAF50',
-    successLight: '#81C784',
-    warning: '#FF9800',
-    warningLight: '#FFB74D',
+    success: '#66845D',
+    successLight: '#91AA7E',
+    warning: '#D9933B',
+    warningLight: '#EDBC70',
     error: '#F44336',
     errorLight: '#E57373',
     
     // Neutral palette
     background: COLORS.white,
-    backgroundDark: '#F5F5F5',
-    surface: '#FFFFFF',
-    surfaceDark: '#FAFAFA',
+    backgroundDark: '#F5EDE1',
+    surface: '#FFFCF7',
+    surfaceDark: '#F8F1E7',
     
     text: COLORS.black,
-    textSecondary: '#757575',
-    textTertiary: '#BDBDBD',
+    textSecondary: '#766F65',
+    textTertiary: '#AFA699',
     border: COLORS.lightGrey,
-    borderLight: '#E0E0E0',
+    borderLight: '#E9DFD1',
     
     // Overlays
     overlay: 'rgba(0, 0, 0, 0.5)',
     overlayLight: 'rgba(0, 0, 0, 0.3)',
     
     // Transparent variations
-    primaryTransparent: 'rgba(244, 67, 54, 0.1)',
-    accentTransparent: 'rgba(255, 193, 7, 0.1)',
-    secondaryTransparent: 'rgba(78, 205, 196, 0.1)',
+    primaryTransparent: 'rgba(201, 79, 54, 0.1)',
+    accentTransparent: 'rgba(233, 180, 76, 0.16)',
+    secondaryTransparent: 'rgba(120, 146, 122, 0.13)',
   },
   
   gradients: {
-    primary: ['#FF6B6B', '#FF8E53'],
-    primaryReverse: ['#FF8E53', '#FF6B6B'],
-    accent: ['#FFD93D', '#FFA500'],
-    secondary: ['#4FACFE', '#00F2FE'],
-    success: ['#56AB2F', '#A8E063'],
-    sunset: ['#FF512F', '#DD2476'],
-    ocean: ['#2E3192', '#1BFFFF'],
-    purple: ['#A770EF', '#CF8BF3', '#FDB99B'],
-    warm: ['#FF9A56', '#FFD39A'],
-    cool: ['#667EEA', '#764BA2'],
-    background: ['#ECE9E6', '#FFFFFF'],
+    primary: ['#C94F36', '#E47B5F'],
+    primaryReverse: ['#E47B5F', '#C94F36'],
+    accent: ['#E9B44C', '#F4D48A'],
+    secondary: ['#78927A', '#A8BD91'],
+    success: ['#66845D', '#91AA7E'],
+    sunset: ['#C94F36', '#D98A58'],
+    ocean: ['#78927A', '#A8BD91'],
+    purple: ['#78513C', '#B17B55', '#E9B44C'],
+    warm: ['#C94F36', '#E47B5F'],
+    cool: ['#78927A', '#536D58'],
+    background: ['#F5EDE1', '#FFFCF7'],
   },
   
   typography: {
